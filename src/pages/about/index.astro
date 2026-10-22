@@ -6,8 +6,7 @@ const headings = [
   { depth: 2, slug: 'contact-information', text: 'Contact Information' },
   { depth: 2, slug: 'education', text: 'Education' },
   { depth: 2, slug: 'tech-stack', text: 'Tech Stack' },
-  { depth: 2, slug: 'research-interest', text: 'Research Interest' },
-  { depth: 2, slug: 'about-blog', text: 'About Blog' }
+  { depth: 2, slug: 'research-interest', text: 'Research Interest' }
 ]
 ---
 
@@ -17,7 +16,7 @@ const headings = [
     Yuanpei College, Peking University
   </p>
   <p data-i18n='about.motto'>
-    Motto: Stay hungry, Stay foolish.
+    Motto: Be the change you wish to see in the world.
   </p>
   <Button title='GitHub' class='w-fit' href='https://github.com/CDD-2333' variant='ahead' />
 
@@ -70,57 +69,27 @@ const headings = [
   <p>
     <strong>C</strong> (<span data-i18n='skill.familiar'>Familiar</span>) |{' '}
     <strong>C++</strong> (<span data-i18n='skill.exploring'>Exploring</span>) |{' '}
-    <strong>Python</strong> (<span data-i18n='skill.exploring'>Exploring</span>) |{' '}
-    <strong>Haskell</strong> (<span data-i18n='skill.beginner'>Beginner</span>)
+    <strong>Python</strong> (<span data-i18n='skill.exploring'>Exploring</span>)
   </p>
 
   {/* research-interest */}
   <h2 id='research-interest' data-i18n='about.research'>Research Interest</h2>
-  <p data-i18n='about.research.line'>Exploring...</p>
-  <p>
-    <strong data-i18n='about.research.papersLabel'>Research Papers:</strong>{' '}
-    <span data-i18n='about.research.papersVal'>To be filled...</span>
-  </p>
-
-  {/* about-blog */}
-  <h2 id='about-blog' data-i18n='about.blog'>About Blog</h2>
-  <p data-i18n='about.blog.history'>Website history:</p>
-  <Timeline
-    events={[
-      {
-        date: '2026-07',
-        content:
-          'Website migrated from Hexo to <a href="https://astro.build/" target="_blank">Astro</a> with <a href="https://github.com/cworld1/astro-theme-pure" target="_blank">Astro Theme Pure</a>'
-      }
-    ]}
-  />
-  <p data-i18n='about.blog.thanks'>
-    The smooth operation and personalized customization of website also rely on the resources and
-    technical support provided by the following excellent projects/service providers:
+  <p data-i18n='about.research.line'>
+    My research interests lie in AI infrastructure and efficient inference for large language and
+    multimodal models.
   </p>
   <ul>
-    <li>Domain: <a href='https://vercel.com/' target='_blank'>Vercel</a></li>
-    <li>
-      Framework & Theme: <a href='https://astro.build/' target='_blank'>Astro</a> + <a
-        href='https://github.com/cworld1/astro-theme-pure'
-        target='_blank'>Astro Theme Pure</a
-      >
+    <li data-i18n='about.research.serving'>
+      Multi-model serving and GPU scheduling, balancing response latency, throughput, and resource
+      utilization.
     </li>
-    <li>
-      Site hosting: <a href='https://vercel.com/' target='_blank'>Vercel</a>
+    <li data-i18n='about.research.memory'>
+      GPU memory management and fast model switching, including weight and KV cache management and
+      CUDA Graph reuse.
     </li>
-    <li>
-      CI/CD: <a href='https://vercel.com/workflow' target='_blank'>Vercel Workflow</a>
-    </li>
-    <li>Comment system: <a href='https://waline.js.org' target='_blank'>Waline</a></li>
-    <li>
-      Visits: <a href='https://supabase.com/' target='_blank'>Supabase</a> +
-      <a href='https://waline.js.org/' target='_blank'>Waline</a>
-    </li>
-    <li>
-      Other statistics: <a href='https://github.com/spencerwooo/substats' target='_blank'
-        >Substats</a
-      >
+    <li data-i18n='about.research.multimodal'>
+      Co-serving language and diffusion models, keeping interactive requests responsive alongside
+      long-running generation tasks.
     </li>
   </ul>
 </PageLayout>

@@ -50,10 +50,9 @@ export const translations: Record<Lang, Dict> = {
     'about.education': 'Education',
     'about.tech': 'Tech Stack',
     'about.research': 'Research Interest',
-    'about.blog': 'About Blog',
     'about.intro1': 'Coderdiao, B.S. Candidate',
     'about.intro2': 'Yuanpei College, Peking University',
-    'about.motto': 'Motto: Stay hungry, Stay foolish.',
+    'about.motto': 'Motto: Be the change you wish to see in the world.',
     'about.contact.name': 'Name:',
     'about.contact.nameVal': 'Coderdiao, B.S. Candidate',
     'about.contact.institution': 'Institution:',
@@ -62,12 +61,14 @@ export const translations: Record<Lang, Dict> = {
     'about.contact.addressVal': 'No.5 Yiheyuan Rd., Haidian District, Beijing, China',
     'about.contact.email': 'Email:',
     'about.contact.postal': 'Postal Code:',
-    'about.research.line': 'Exploring...',
-    'about.research.papersLabel': 'Research Papers:',
-    'about.research.papersVal': 'To be filled...',
-    'about.blog.history': 'Website history:',
-    'about.blog.thanks':
-      'The smooth operation and personalized customization of website also rely on the resources and technical support provided by the following excellent projects/service providers:'
+    'about.research.line':
+      'My research interests lie in AI infrastructure and efficient inference for large language and multimodal models.',
+    'about.research.serving':
+      'Multi-model serving and GPU scheduling, balancing response latency, throughput, and resource utilization.',
+    'about.research.memory':
+      'GPU memory management and fast model switching, including weight and KV cache management and CUDA Graph reuse.',
+    'about.research.multimodal':
+      'Co-serving language and diffusion models, keeping interactive requests responsive alongside long-running generation tasks.'
   },
   zh: {
     // Header
@@ -103,10 +104,9 @@ export const translations: Record<Lang, Dict> = {
     'about.education': '教育经历',
     'about.tech': '技术栈',
     'about.research': '研究方向',
-    'about.blog': '关于博客',
     'about.intro1': 'Coderdiao，理学学士在读',
     'about.intro2': '北京大学元培学院',
-    'about.motto': '座右铭：Stay hungry, Stay foolish.',
+    'about.motto': '座右铭：Be the change you wish to see in the world.',
     'about.contact.name': '姓名：',
     'about.contact.nameVal': 'Coderdiao，理学学士在读',
     'about.contact.institution': '学校：',
@@ -115,12 +115,11 @@ export const translations: Record<Lang, Dict> = {
     'about.contact.addressVal': '北京市海淀区颐和园路5号',
     'about.contact.email': '邮箱：',
     'about.contact.postal': '邮政编码：',
-    'about.research.line': '探索中……',
-    'about.research.papersLabel': '研究论文：',
-    'about.research.papersVal': '待补充……',
-    'about.blog.history': '网站历史：',
-    'about.blog.thanks':
-      '网站的稳定运行与个性化定制，同样离不开以下优秀项目与服务商提供的资源与技术支撑：'
+    'about.research.line': '我的研究兴趣主要是 AI 基础设施，以及大语言模型与多模态模型的高效推理。',
+    'about.research.serving': '多模型服务与 GPU 调度，平衡响应延迟、吞吐量和资源利用率。',
+    'about.research.memory':
+      'GPU 显存管理与快速模型切换，包括模型权重、KV Cache 管理和 CUDA Graph 复用。',
+    'about.research.multimodal': '语言模型与扩散模型混合服务，让交互请求在长时间生成任务运行期间仍能及时响应。'
   },
   es: {
     // Header
@@ -156,10 +155,9 @@ export const translations: Record<Lang, Dict> = {
     'about.education': 'Educación',
     'about.tech': 'Tecnologías',
     'about.research': 'Interés de investigación',
-    'about.blog': 'Sobre el blog',
     'about.intro1': 'Coderdiao, candidato a licenciatura',
     'about.intro2': 'Colegio Yuanpei, Universidad de Pekín',
-    'about.motto': 'Lema: Mantente hambriento, mantente humilde.',
+    'about.motto': 'Lema: Be the change you wish to see in the world.',
     'about.contact.name': 'Nombre:',
     'about.contact.nameVal': 'Coderdiao, candidato a licenciatura',
     'about.contact.institution': 'Institución:',
@@ -168,12 +166,14 @@ export const translations: Record<Lang, Dict> = {
     'about.contact.addressVal': 'Calle Yiheyuan n.º 5, distrito de Haidian, Pekín, China',
     'about.contact.email': 'Correo electrónico:',
     'about.contact.postal': 'Código postal:',
-    'about.research.line': 'Explorando...',
-    'about.research.papersLabel': 'Artículos de investigación:',
-    'about.research.papersVal': 'Por completar...',
-    'about.blog.history': 'Historia del sitio:',
-    'about.blog.thanks':
-      'El buen funcionamiento y la personalización del sitio también dependen de los recursos y el soporte técnico de los siguientes excelentes proyectos y proveedores:'
+    'about.research.line':
+      'Mis intereses de investigación se centran en la infraestructura de IA y la inferencia eficiente de grandes modelos de lenguaje y modelos multimodales.',
+    'about.research.serving':
+      'Servicio de múltiples modelos y planificación de GPU, equilibrando la latencia de respuesta, el rendimiento y el uso de recursos.',
+    'about.research.memory':
+      'Gestión de memoria de GPU y cambio rápido entre modelos, incluida la gestión de pesos y de la caché KV y la reutilización de CUDA Graphs.',
+    'about.research.multimodal':
+      'Servicio conjunto de modelos de lenguaje y de difusión para mantener la capacidad de respuesta interactiva durante tareas de generación prolongadas.'
   }
 }
 
@@ -183,8 +183,7 @@ const tocKeyBySlug: Record<string, string> = {
   'contact-information': 'about.contact',
   'education': 'about.education',
   'tech-stack': 'about.tech',
-  'research-interest': 'about.research',
-  'about-blog': 'about.blog'
+  'research-interest': 'about.research'
 }
 
 export function getLang(): Lang {
