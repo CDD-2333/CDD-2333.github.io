@@ -6,18 +6,14 @@ const headings = [
   { depth: 2, slug: 'contact-information', text: 'Contact Information' },
   { depth: 2, slug: 'education', text: 'Education' },
   { depth: 2, slug: 'tech-stack', text: 'Tech Stack' },
-  { depth: 2, slug: 'research-interest', text: 'Research Interest' }
+  { depth: 2, slug: 'research-interest', text: 'Research Interests' }
 ]
 ---
 
 <PageLayout title='About' titleKey='about.title' {headings} view comment>
   <p data-i18n='about.intro1'>Coderdiao, B.S. Candidate</p>
-  <p data-i18n='about.intro2'>
-    Yuanpei College, Peking University
-  </p>
-  <p data-i18n='about.motto'>
-    Motto: Be the change you wish to see in the world.
-  </p>
+  <p data-i18n='about.intro2'>Yuanpei College, Peking University</p>
+  <p data-i18n='about.motto'>Motto: Be the change you wish to see in the world.</p>
   <Button title='GitHub' class='w-fit' href='https://github.com/CDD-2333' variant='ahead' />
 
   {/* contact-information */}
@@ -34,7 +30,7 @@ const headings = [
     <li>
       <strong data-i18n='about.contact.address'>Address:</strong>{' '}
       <span data-i18n='about.contact.addressVal'>
-        No.5 Yiheyuan Rd., Haidian District, Beijing, China
+        No. 5 Yiheyuan Rd., Haidian District, Beijing, China
       </span>
     </li>
     <li>
@@ -51,15 +47,18 @@ const headings = [
     events={[
       {
         date: '2019–2025',
-        content: '<strong>The High School Affiliated to Renmin University of China</strong>, Beijing, China'
+        content:
+          '<strong>The High School Affiliated to Renmin University of China</strong>, Beijing, China'
       },
       {
         date: '2025–Present',
-        content: '<strong>Bachelor of Science in Computer Science and Technology</strong>, Yuanpei College, Peking University, Beijing, China'
+        content:
+          '<strong>Bachelor of Science in Computer Science and Technology</strong>, Yuanpei College, Peking University, Beijing, China'
       },
       {
         date: '2026–Present',
-        content: '<strong>Bachelor of Philosophy in Logic (Double Major)</strong>, Department of Philosophy, Peking University, Beijing, China'
+        content:
+          '<strong>Bachelor of Philosophy in Logic (Double Major)</strong>, Department of Philosophy, Peking University, Beijing, China'
       }
     ]}
   />
@@ -68,28 +67,17 @@ const headings = [
   <h2 id='tech-stack' data-i18n='about.tech'>Tech Stack</h2>
   <p>
     <strong>C</strong> (<span data-i18n='skill.familiar'>Familiar</span>) |{' '}
-    <strong>C++</strong> (<span data-i18n='skill.exploring'>Exploring</span>) |{' '}
-    <strong>Python</strong> (<span data-i18n='skill.exploring'>Exploring</span>)
+    <strong>C++</strong> (<span data-i18n='skill.familiar'>Familiar</span>) |{' '}
+    <strong>Python</strong> (<span data-i18n='skill.exploring'>Exploring</span>) |{' '}
+    <strong>CUDA</strong> (<span data-i18n='skill.beginner'>Beginner</span>)
   </p>
 
   {/* research-interest */}
-  <h2 id='research-interest' data-i18n='about.research'>Research Interest</h2>
+  <h2 id='research-interest' data-i18n='about.research'>Research Interests</h2>
   <p data-i18n='about.research.line'>
-    My research interests lie in AI infrastructure and efficient inference for large language and
-    multimodal models.
+    My research interests lie in AI infrastructure, particularly efficient inference for large
+    language models (LLMs). I am also interested in exploring the connections between LLMs, formal
+    verification, and programming languages, drawing on my studies in computer science and my
+    interest in logic.
   </p>
-  <ul>
-    <li data-i18n='about.research.serving'>
-      Multi-model serving and GPU scheduling, balancing response latency, throughput, and resource
-      utilization.
-    </li>
-    <li data-i18n='about.research.memory'>
-      GPU memory management and fast model switching, including weight and KV cache management and
-      CUDA Graph reuse.
-    </li>
-    <li data-i18n='about.research.multimodal'>
-      Co-serving language and diffusion models, keeping interactive requests responsive alongside
-      long-running generation tasks.
-    </li>
-  </ul>
 </PageLayout>

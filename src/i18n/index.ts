@@ -49,7 +49,7 @@ export const translations: Record<Lang, Dict> = {
     'about.contact': 'Contact Information',
     'about.education': 'Education',
     'about.tech': 'Tech Stack',
-    'about.research': 'Research Interest',
+    'about.research': 'Research Interests',
     'about.intro1': 'Coderdiao, B.S. Candidate',
     'about.intro2': 'Yuanpei College, Peking University',
     'about.motto': 'Motto: Be the change you wish to see in the world.',
@@ -58,17 +58,11 @@ export const translations: Record<Lang, Dict> = {
     'about.contact.institution': 'Institution:',
     'about.contact.institutionVal': 'Yuanpei College, Peking University',
     'about.contact.address': 'Address:',
-    'about.contact.addressVal': 'No.5 Yiheyuan Rd., Haidian District, Beijing, China',
+    'about.contact.addressVal': 'No. 5 Yiheyuan Rd., Haidian District, Beijing, China',
     'about.contact.email': 'Email:',
     'about.contact.postal': 'Postal Code:',
     'about.research.line':
-      'My research interests lie in AI infrastructure and efficient inference for large language and multimodal models.',
-    'about.research.serving':
-      'Multi-model serving and GPU scheduling, balancing response latency, throughput, and resource utilization.',
-    'about.research.memory':
-      'GPU memory management and fast model switching, including weight and KV cache management and CUDA Graph reuse.',
-    'about.research.multimodal':
-      'Co-serving language and diffusion models, keeping interactive requests responsive alongside long-running generation tasks.'
+      'My research interests lie in AI infrastructure, particularly efficient inference for large language models (LLMs). I am also interested in exploring the connections between LLMs, formal verification, and programming languages, drawing on my studies in computer science and my interest in logic.'
   },
   zh: {
     // Header
@@ -115,11 +109,8 @@ export const translations: Record<Lang, Dict> = {
     'about.contact.addressVal': '北京市海淀区颐和园路5号',
     'about.contact.email': '邮箱：',
     'about.contact.postal': '邮政编码：',
-    'about.research.line': '我的研究兴趣主要是 AI 基础设施，以及大语言模型与多模态模型的高效推理。',
-    'about.research.serving': '多模型服务与 GPU 调度，平衡响应延迟、吞吐量和资源利用率。',
-    'about.research.memory':
-      'GPU 显存管理与快速模型切换，包括模型权重、KV Cache 管理和 CUDA Graph 复用。',
-    'about.research.multimodal': '语言模型与扩散模型混合服务，让交互请求在长时间生成任务运行期间仍能及时响应。'
+    'about.research.line':
+      '我的研究兴趣主要是 AI 基础设施，尤其是大语言模型（LLM）的高效推理。我也关注大语言模型与形式化验证、编程语言的交叉，希望结合计算机科学的学习背景和对逻辑学的兴趣，探索这些方向。'
   },
   es: {
     // Header
@@ -154,7 +145,7 @@ export const translations: Record<Lang, Dict> = {
     'about.contact': 'Información de contacto',
     'about.education': 'Educación',
     'about.tech': 'Tecnologías',
-    'about.research': 'Interés de investigación',
+    'about.research': 'Intereses de investigación',
     'about.intro1': 'Coderdiao, candidato a licenciatura',
     'about.intro2': 'Colegio Yuanpei, Universidad de Pekín',
     'about.motto': 'Lema: Be the change you wish to see in the world.',
@@ -167,13 +158,7 @@ export const translations: Record<Lang, Dict> = {
     'about.contact.email': 'Correo electrónico:',
     'about.contact.postal': 'Código postal:',
     'about.research.line':
-      'Mis intereses de investigación se centran en la infraestructura de IA y la inferencia eficiente de grandes modelos de lenguaje y modelos multimodales.',
-    'about.research.serving':
-      'Servicio de múltiples modelos y planificación de GPU, equilibrando la latencia de respuesta, el rendimiento y el uso de recursos.',
-    'about.research.memory':
-      'Gestión de memoria de GPU y cambio rápido entre modelos, incluida la gestión de pesos y de la caché KV y la reutilización de CUDA Graphs.',
-    'about.research.multimodal':
-      'Servicio conjunto de modelos de lenguaje y de difusión para mantener la capacidad de respuesta interactiva durante tareas de generación prolongadas.'
+      'Mis intereses de investigación se centran en la infraestructura de IA, en particular en la inferencia eficiente de grandes modelos de lenguaje (LLM). También me interesa explorar las conexiones entre los LLM, la verificación formal y los lenguajes de programación, a partir de mis estudios de informática y mi interés por la lógica.'
   }
 }
 
@@ -181,7 +166,7 @@ export const translations: Record<Lang, Dict> = {
  *  They are matched back to the article headings by slug instead. */
 const tocKeyBySlug: Record<string, string> = {
   'contact-information': 'about.contact',
-  'education': 'about.education',
+  education: 'about.education',
   'tech-stack': 'about.tech',
   'research-interest': 'about.research'
 }
