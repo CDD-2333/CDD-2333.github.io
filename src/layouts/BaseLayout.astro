@@ -1,9 +1,9 @@
 ---
 import { ThemeProvider } from 'astro-pure/components/basic'
 import type { SiteMeta } from 'astro-pure/types'
+import BaseHead from '@/components/BaseHead.astro'
 import Footer from '@/components/Footer.astro'
 import Header from '@/components/Header.astro'
-import BaseHead from '@/components/BaseHead.astro'
 import config from '@/site-config'
 
 // Import the global.css file here so that it is included on
@@ -21,6 +21,8 @@ const {
   highlightColor,
   ...props
 } = Astro.props
+const isHome = Astro.url.pathname === '/'
+const isProfile = isHome || Astro.url.pathname === '/about'
 ---
 
 <html lang={config.locale.lang}>
@@ -29,7 +31,13 @@ const {
     <ThemeProvider />
   </head>
 
-  <body class='flex justify-center bg-background text-foreground' {...props}>
+  <body
+    class:list={[
+      'flex justify-center bg-background text-foreground',
+      { 'is-home': isHome, 'is-profile': isProfile }
+    ]}
+    {...props}
+  >
     {
       highlightColor && (
         <div
@@ -43,7 +51,7 @@ const {
       id='main-container'
       class='w-full max-w-[70rem] min-h-[100dvh] flex flex-col justify-between'
     >
-      <Header />
+      <Header {isProfile} />
       <div class='flex-1 w-full'>
         <slot />
       </div>

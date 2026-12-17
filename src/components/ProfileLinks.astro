@@ -1,0 +1,14 @@
+---
+import { Icon } from 'astro-pure/user'
+
+const email = 'coderdiaocdd@163.com'
+---
+
+<p class='profile-links flex flex-wrap gap-x-6 gap-y-2'>
+  <a href={`mailto:${email}`}>
+    <Icon name='email' class='size-4' />{email}
+  </a>
+  <a href='https://github.com/CDD-2333' rel='me'>
+    <Icon name='github' class='size-4' />GitHub
+  </a>
+</p>

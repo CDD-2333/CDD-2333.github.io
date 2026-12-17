@@ -1,83 +1,78 @@
 ---
-import { Button, Timeline } from 'astro-pure/user'
-import PageLayout from '@/layouts/CommonPage.astro'
+import { translations } from '@/i18n'
 
+import PageLayout from '@/layouts/CommonPage.astro'
+import ProfileLinks from '@/components/ProfileLinks.astro'
+
+const { en } = translations
 const headings = [
-  { depth: 2, slug: 'contact-information', text: 'Contact Information' },
-  { depth: 2, slug: 'education', text: 'Education' },
-  { depth: 2, slug: 'tech-stack', text: 'Tech Stack' },
-  { depth: 2, slug: 'research-interest', text: 'Research Interests' }
+  { depth: 2, slug: 'research-interest', text: en['about.research'] },
+  { depth: 2, slug: 'education', text: en['about.education'] },
+  { depth: 2, slug: 'tech-stack', text: en['about.tech'] },
+  { depth: 2, slug: 'contact-information', text: en['about.contact'] }
+]
+
+const education = [
+  { start: 2025, key: 'about.education.cs' },
+  { start: 2026, key: 'about.education.logic' },
+  { start: 2019, end: 2025, key: 'about.education.school' }
+]
+
+const skills = [
+  { name: 'C / C++', level: 'skill.familiar' },
+  { name: 'Python', level: 'skill.exploring' },
+  { name: 'CUDA', level: 'skill.beginner' }
 ]
 ---
 
-<PageLayout title='About' titleKey='about.title' {headings} view comment>
-  <p data-i18n='about.intro1'>Coderdiao, B.S. Candidate</p>
-  <p data-i18n='about.intro2'>Yuanpei College, Peking University</p>
-  <p data-i18n='about.motto'>Motto: Be the change you wish to see in the world.</p>
-  <Button title='GitHub' class='w-fit' href='https://github.com/CDD-2333' variant='ahead' />
+<PageLayout title={en['about.title']} titleKey='about.title' {headings} back={false}>
+  <p class='about-intro' data-i18n='about.intro1'>{en['about.intro1']}</p>
 
-  {/* contact-information */}
-  <h2 id='contact-information' data-i18n='about.contact'>Contact Information</h2>
-  <ul>
-    <li>
-      <strong data-i18n='about.contact.name'>Name:</strong>{' '}
-      <span data-i18n='about.contact.nameVal'>Coderdiao, B.S. Candidate</span>
-    </li>
-    <li>
-      <strong data-i18n='about.contact.institution'>Institution:</strong>{' '}
-      <span data-i18n='about.contact.institutionVal'>Yuanpei College, Peking University</span>
-    </li>
-    <li>
-      <strong data-i18n='about.contact.address'>Address:</strong>{' '}
-      <span data-i18n='about.contact.addressVal'>
-        No. 5 Yiheyuan Rd., Haidian District, Beijing, China
-      </span>
-    </li>
-    <li>
-      <strong data-i18n='about.contact.email'>Email:</strong> coderdiaocdd@163.com
-    </li>
-    <li>
-      <strong data-i18n='about.contact.postal'>Postal Code:</strong> 100871
-    </li>
-  </ul>
-
-  {/* education */}
-  <h2 id='education' data-i18n='about.education'>Education</h2>
-  <Timeline
-    events={[
-      {
-        date: '2019–2025',
-        content:
-          '<strong>The High School Affiliated to Renmin University of China</strong>, Beijing, China'
-      },
-      {
-        date: '2025–Present',
-        content:
-          '<strong>Bachelor of Science in Computer Science and Technology</strong>, Yuanpei College, Peking University, Beijing, China'
-      },
-      {
-        date: '2026–Present',
-        content:
-          '<strong>Bachelor of Philosophy in Logic (Double Major)</strong>, Department of Philosophy, Peking University, Beijing, China'
-      }
-    ]}
-  />
-
-  {/* tech-stack */}
-  <h2 id='tech-stack' data-i18n='about.tech'>Tech Stack</h2>
-  <p>
-    <strong>C</strong> (<span data-i18n='skill.familiar'>Familiar</span>) |{' '}
-    <strong>C++</strong> (<span data-i18n='skill.familiar'>Familiar</span>) |{' '}
-    <strong>Python</strong> (<span data-i18n='skill.exploring'>Exploring</span>) |{' '}
-    <strong>CUDA</strong> (<span data-i18n='skill.beginner'>Beginner</span>)
+  <h2 id='research-interest' data-i18n='about.research'>{en['about.research']}</h2>
+  <p class='research-summary'>
+    <strong data-i18n='about.research.line'>{en['about.research.line']}</strong>
+    <span data-i18n='about.research.more'>{en['about.research.more']}</span>
   </p>
 
-  {/* research-interest */}
-  <h2 id='research-interest' data-i18n='about.research'>Research Interests</h2>
-  <p data-i18n='about.research.line'>
-    My research interests lie in AI infrastructure, particularly efficient inference for large
-    language models (LLMs). I am also interested in exploring the connections between LLMs, formal
-    verification, and programming languages, drawing on my studies in computer science and my
-    interest in logic.
+  <h2 id='education' data-i18n='about.education'>{en['about.education']}</h2>
+  <dl class='not-prose education grid gap-y-4'>
+    {
+      education.map(({ start, end, key }) => (
+        <div class='grid items-baseline gap-x-4 sm:grid-cols-[8rem_1fr]'>
+          <dt class='flex text-sm tabular-nums text-muted-foreground'>
+            <span>{start}–</span>
+            {end ?? (
+              <span data-i18n='about.education.present'>{en['about.education.present']}</span>
+            )}
+          </dt>
+          <dd>
+            <strong data-i18n={key}>{en[key]}</strong>
+            <span data-i18n={`${key}.detail`}>{en[`${key}.detail`]}</span>
+          </dd>
+        </div>
+      ))
+    }
+  </dl>
+
+  <h2 id='tech-stack' data-i18n='about.tech'>{en['about.tech']}</h2>
+  <p class='flex flex-wrap gap-x-7 gap-y-1'>
+    {
+      skills.map(({ name, level }) => (
+        <span>
+          <strong>{name}</strong>{' '}
+          <span class='text-sm text-muted-foreground' data-i18n={level}>
+            {en[level]}
+          </span>
+        </span>
+      ))
+    }
   </p>
+
+  <h2 id='contact-information' data-i18n='about.contact'>{en['about.contact']}</h2>
+  <ProfileLinks />
+  <p class='text-sm text-muted-foreground'>
+    <span data-i18n='about.contact.addressVal'>{en['about.contact.addressVal']}</span> 100871
+  </p>
+
+  <p class='border-t pt-4 text-sm italic' data-i18n='about.motto'>{en['about.motto']}</p>
 </PageLayout>

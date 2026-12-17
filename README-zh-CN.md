@@ -1,6 +1,6 @@
 # Astro Theme Pure
 
-[English](./README.md) | 简体中文
+[English](./README.md) | 简体中文 | [本站编辑指南](./EDITING.md)
 
 一个由 Astro 构建的，轻便简洁、快速强大的博客 & 文档主题。
 

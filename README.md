@@ -1,6 +1,6 @@
 # Astro Theme Pure
 
-English | [简体中文](./README-zh-CN.md)
+English | [简体中文](./README-zh-CN.md) | [本站编辑指南](./EDITING.md)
 
 A simple, fast and powerful blog & document theme built by Astro.
 

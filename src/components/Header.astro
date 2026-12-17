@@ -1,8 +1,13 @@
 ---
+import { LANGS, translations } from '@/i18n'
 import config from 'virtual:config'
 
 import { Icon } from 'astro-pure/user'
-import { LANGS } from '@/i18n'
+
+interface Props {
+  isProfile: boolean
+}
+const { isProfile } = Astro.props
 
 // Map known header menu titles to i18n keys (unknown items keep their raw title).
 const menuI18n: Record<string, string | undefined> = {
@@ -12,13 +17,23 @@ const menuI18n: Record<string, string | undefined> = {
 ---
 
 <header-component
-  class='group sticky top-4 z-50 max-md:z-30 mb-12 flex items-center justify-between rounded-xl border border-transparent max-sm:py-1 sm:rounded-2xl'
+  class:list={[
+    'group z-50 max-md:z-30 flex items-center justify-between',
+    isProfile
+      ? 'profile-header relative'
+      : 'sticky top-4 mb-12 rounded-xl border border-transparent max-sm:py-1 sm:rounded-2xl'
+  ]}
 >
   <a
-    class='z-30 text-xl font-medium group-[.not-top]:ms-2 sm:group-[.not-top]:ms-3'
+    class:list={[
+      'z-30 font-medium',
+      !isProfile && 'text-xl group-[.not-top]:ms-2 sm:group-[.not-top]:ms-3'
+    ]}
     style='transition:margin-inline 0.3s'
     href='/'
-    aria-label='Brand'>{config.title}</a
+    aria-current={Astro.url.pathname === '/' ? 'page' : undefined}
+    data-i18n={isProfile ? 'nav.home' : undefined}
+    >{isProfile ? translations.en['nav.home'] : config.title}</a
   >
 
   <div class='flex items-center gap-x-2 me-1'>
@@ -27,13 +42,15 @@ const menuI18n: Record<string, string | undefined> = {
       id='headerExpandContent'
       class='end-0 start-0 top-12 grid border border-transparent group-[.not-top]:rounded-xl group-[.expanded]:opacity-100 dark:group-[.expanded.not-top]:bg-muted max-sm:absolute max-sm:opacity-0 max-sm:group-[.not-top]:border-border max-sm:group-[.expanded.not-top]:bg-background max-sm:group-[.not-top]:px-4 max-sm:group-[.not-top]:py-2 sm:grid-rows-1'
     >
-      <div class='flex flex-col items-center justify-center overflow-hidden sm:flex-row'>
+      <div class='flex flex-col items-center overflow-hidden sm:flex-row'>
         {
           config.header.menu.map((item) => (
             <a
               href={item.link}
-              class='w-full flex-none grow py-2 text-right font-medium transition-none hover:text-primary sm:w-fit sm:px-3'
-              aria-label='Nav menu item'
+              class='w-full flex-none py-2 text-right font-medium transition-none hover:text-primary sm:w-fit sm:px-3'
+              aria-current={
+                Astro.url.pathname.replace(/\/$/, '') === item.link ? 'page' : undefined
+              }
               data-astro-prefetch
               data-i18n={menuI18n[item.title]}
             >
@@ -41,8 +58,8 @@ const menuI18n: Record<string, string | undefined> = {
             </a>
           ))
         }
-        <div class='flex w-full grow flex-row justify-end gap-x-3 sm:w-fit sm:gap-x-5'>
-          <a class='px-1 py-2 transition-none sm:px-2' href='/search' title='Search'>
+        <div class='flex w-full flex-row justify-end gap-x-3 sm:w-fit sm:gap-x-5'>
+          <a class='px-1 py-2 transition-none sm:px-2' href='/search'>
             <span class='sr-only' data-i18n='nav.search'>Search</span>
             <Icon name='search' class='size-5' />
           </a>
@@ -56,50 +73,37 @@ const menuI18n: Record<string, string | undefined> = {
         id='toggleDarkMode'
         class='group/dark box-content size-5 rounded-md border p-1.5 transition-colors hover:bg-border sm:group-[.not-top]:rounded-xl'
       >
-        <span class='sr-only'>Dark Theme</span>
+        <span class='sr-only' data-i18n='nav.theme'>{translations.en['nav.theme']}</span>
         <Icon class='system size-5 group-hover/dark:text-primary' name='computer' />
         <Icon class='light hidden size-5 group-hover/dark:text-primary' name='sun' />
         <Icon class='dark hidden size-5 group-hover/dark:text-primary' name='moon' />
       </button>
 
       {/* Language switcher */}
-      <div id='langSwitcher' class='group/language relative'>
-        <button
-          id='toggleLang'
-          class='flex items-center rounded-md border p-1.5 transition-colors hover:bg-border sm:group-[.not-top]:rounded-xl'
-          aria-haspopup='menu'
-          aria-expanded='false'
-          aria-label='Language'
-          title='Language'
-        >
-          <span class='sr-only'>Language</span>
-          <Icon name='earth' class='size-5' />
-        </button>
-        <div
-          id='languageMenu'
-          role='menu'
-          aria-label='Language'
-          class='invisible absolute end-0 top-full z-50 mt-2 min-w-28 overflow-hidden rounded-lg border bg-background opacity-0 shadow-lg transition-all duration-200 group-hover/language:visible group-hover/language:opacity-100 group-focus-within/language:visible group-focus-within/language:opacity-100'
-        >
+      <label
+        id='langSwitcher'
+        class='relative flex items-center rounded-md border p-1.5 transition-colors hover:bg-border sm:group-[.not-top]:rounded-xl'
+      >
+        <span class='sr-only' data-i18n='nav.language'>{translations.en['nav.language']}</span>
+        <Icon name='earth' class='size-5' />
+        <select id='toggleLang' class='absolute inset-0 w-full cursor-pointer opacity-0'>
           {
             LANGS.map(({ code, label }) => (
-              <button
-                data-lang={code}
-                role='menuitem'
-                class='w-full px-3 py-1.5 text-left text-sm text-muted-foreground transition-colors hover:bg-border'
-              >
+              <option value={code} lang={code} selected={code === 'en'}>
                 {label}
-              </button>
+              </option>
             ))
           }
-        </div>
-      </div>
+        </select>
+      </label>
 
       <button
         id='toggleMenu'
+        aria-expanded='false'
+        aria-controls='headerExpandContent'
         class='rounded-md border p-1.5 transition-colors hover:bg-border sm:hidden sm:group-[.not-top]:rounded-xl'
       >
-        <span class='sr-only'>Menu</span>
+        <span class='sr-only' data-i18n='nav.menu'>{translations.en['nav.menu']}</span>
         <Icon class='size-5' name='menu' />
       </button>
     </div>
@@ -114,69 +118,53 @@ const menuI18n: Record<string, string | undefined> = {
   }
 </script>
 <script>
+  import { applyTranslations, getLang, translations, type Lang } from '@/i18n'
+
   import { setTheme, showToast } from '@/utils'
-  import { applyTranslations, getLang, type Lang } from '@/i18n'
 
   class HeaderComponent extends HTMLElement {
     connectedCallback() {
       // Header
-      let preScrollY = window.scrollY
-      this.classList.toggle('not-top', preScrollY > 20)
-      window.addEventListener('scroll', () => {
-        this.classList.toggle('not-top', window.scrollY > 20)
-        this.dataset.show = (window.scrollY < 350 || window.scrollY < preScrollY).toString()
-        preScrollY = window.scrollY
-      })
+      if (!this.classList.contains('profile-header')) {
+        let preScrollY = window.scrollY
+        this.classList.toggle('not-top', preScrollY > 20)
+        window.addEventListener('scroll', () => {
+          this.classList.toggle('not-top', window.scrollY > 20)
+          this.dataset.show = (window.scrollY < 350 || window.scrollY < preScrollY).toString()
+          preScrollY = window.scrollY
+        })
+      }
 
       // Dark Mode
       const darkModeBtn = this.querySelector('#toggleDarkMode') as HTMLElement
       darkModeBtn.addEventListener('click', () => {
         const newTheme = setTheme(undefined, true)
         darkModeBtn.dataset.theme = newTheme
-        showToast({ message: `Set theme to ${newTheme}` })
+        showToast({ message: translations[getLang()][`theme.${newTheme}`] })
       })
 
       // Language switcher
-      const langSwitcher = this.querySelector('#langSwitcher') as HTMLElement | null
-      const langBtn = this.querySelector('#toggleLang') as HTMLElement | null
-      const langOptions = this.querySelectorAll<HTMLElement>('[data-lang]')
-
-      const updateLangActive = (lang: Lang) => {
-        langOptions.forEach((opt) => {
-          const active = opt.getAttribute('data-lang') === lang
-          opt.classList.toggle('text-primary', active)
-          opt.classList.toggle('font-medium', active)
-          opt.classList.toggle('text-muted-foreground', !active)
-        })
-      }
-
-      const updateAriaExpanded = () => {
-        const open =
-          !!langSwitcher &&
-          (langSwitcher.matches(':hover') || langSwitcher.matches(':focus-within'))
-        langBtn?.setAttribute('aria-expanded', String(open))
-      }
-
-      langSwitcher?.addEventListener('mouseenter', updateAriaExpanded)
-      langSwitcher?.addEventListener('mouseleave', updateAriaExpanded)
-      langSwitcher?.addEventListener('focusin', updateAriaExpanded)
-      langSwitcher?.addEventListener('focusout', updateAriaExpanded)
-
-      langOptions.forEach((opt) => {
-        opt.addEventListener('click', () => {
-          const code = opt.getAttribute('data-lang') as Lang
-          applyTranslations(code)
-          updateLangActive(code)
-          showToast({ message: `Language set to ${code}` })
-        })
+      const language = this.querySelector<HTMLSelectElement>('#toggleLang')!
+      language.value = getLang()
+      language.addEventListener('change', () => {
+        const lang = language.value as Lang
+        localStorage.setItem('lang', lang)
+        applyTranslations(lang)
       })
 
-      // Init active language highlight
-      updateLangActive(getLang())
-
       // Menu
-      this.querySelector('#toggleMenu')?.addEventListener('click', () => {
-        this.classList.toggle('expanded')
+      const menu = this.querySelector<HTMLButtonElement>('#toggleMenu')
+      menu?.addEventListener('click', () => {
+        const open = this.classList.toggle('expanded')
+        menu.setAttribute('aria-expanded', String(open))
+        if (open) this.querySelector<HTMLAnchorElement>('#headerExpandContent a')?.focus()
+      })
+      this.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && this.classList.contains('expanded')) {
+          this.classList.remove('expanded')
+          menu?.setAttribute('aria-expanded', 'false')
+          menu?.focus()
+        }
       })
     }
   }
@@ -226,9 +214,53 @@ const menuI18n: Record<string, string | undefined> = {
     background-color: hsl(var(--muted) / var(--un-bg-opacity));
   }
 
+  #langSwitcher:focus-within {
+    outline: 2px solid hsl(var(--primary));
+    outline-offset: 2px;
+  }
+  .profile-header {
+    margin: 1.25rem 0 2.75rem;
+    padding-bottom: 0.875rem;
+    border-bottom: 1px solid hsl(var(--border));
+    font-size: 0.9375rem;
+  }
+  .profile-header > div {
+    flex: 1;
+    margin-inline: 0.875rem 0;
+  }
+  .profile-header #headerExpandContent {
+    flex: 1;
+  }
+  .profile-header a[aria-current] {
+    font-weight: 600;
+  }
+  .profile-header a:not([aria-current]) {
+    font-weight: 400;
+  }
+  .profile-header :is(#toggleDarkMode, #langSwitcher, #toggleMenu) {
+    border: 0;
+  }
+  @media (min-width: 640px) {
+    .profile-header #headerExpandContent > div > div {
+      margin-inline-start: auto;
+    }
+  }
+
   /* header menu */
-  @media (max-width: 640px) {
+  @media (max-width: 639px) {
+    .profile-header #headerExpandContent,
+    .profile-header #headerExpandContent::after {
+      transition: none;
+    }
+    .profile-header {
+      margin: 0.875rem 0 1.75rem;
+      padding-bottom: 0.625rem;
+    }
+    .profile-header > div {
+      justify-content: flex-end;
+    }
     #headerExpandContent {
+      visibility: hidden;
       grid-template-rows: 0fr;
       transition:
         opacity 0.3s,
@@ -237,6 +269,7 @@ const menuI18n: Record<string, string | undefined> = {
         grid-template-rows 0.3s;
     }
     .expanded #headerExpandContent {
+      visibility: visible;
       grid-template-rows: 1fr;
     }
     .expanded.not-top #headerExpandContent {
@@ -261,7 +294,7 @@ const menuI18n: Record<string, string | undefined> = {
       opacity: 0;
       border-bottom: 1px solid transparent;
     }
-    header-component:not(.not-top) #headerExpandContent::after {
+    header-component.expanded:not(.not-top) #headerExpandContent::after {
       visibility: visible;
       bottom: -1rem;
       opacity: 1;
